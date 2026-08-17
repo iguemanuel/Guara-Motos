@@ -18,7 +18,8 @@ export function AdminLayout() {
       <ConfirmDialog />
       <header className="admin-layout__header">
         <NavLink to="/" className="admin-layout__brand">
-          {brand.name} — Painel
+          <img src="/guaramotos-logo.png" alt={brand.name} />
+          <span className="admin-layout__brand-label">Painel</span>
         </NavLink>
         <Button
           label="Sair"

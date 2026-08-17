@@ -11,10 +11,6 @@ interface LocationState {
   from?: Location
 }
 
-// "Racing" vira um badge à parte, mesmo tratamento do cabeçalho do site público.
-const brandMainName = brand.name.replace(/\s+Racing$/, '')
-const brandBadge = brand.name.slice(brandMainName.length).trim()
-
 export function Login() {
   const { signIn } = useAuth()
   const navigate = useNavigate()
@@ -46,8 +42,7 @@ export function Login() {
     <div className="login-page">
       <div className="login-card">
         <div className="login-card__brand">
-          {brandMainName}
-          {brandBadge && <span className="login-card__badge">{brandBadge}</span>}
+          <img src="/guaramotos-logo.png" alt={brand.name} />
         </div>
         <p className="login-card__subtitle">Painel administrativo</p>
 
