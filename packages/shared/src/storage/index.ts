@@ -44,6 +44,11 @@ export class SupabaseStorageAdapter implements StorageAdapter {
   }
 
   getPublicUrl(key: string): string {
+    // Chaves que já são URL absoluta ou caminho a partir da raiz (ex.: fotos
+    // mockadas em apps/web/public/) passam direto, sem prefixar o bucket.
+    if (/^(https?:)?\/\//.test(key) || key.startsWith('/')) {
+      return key;
+    }
     const {
       data: { publicUrl },
     } = getSupabaseClient().storage.from(BUCKET).getPublicUrl(key);

@@ -2,6 +2,20 @@
 
 Registro pedido pelo SDD-005 §6/§8. Datas no formato `AAAA-MM-DD`.
 
+## 2026-08-17 — Estoque inicial no banco (motos reais)
+
+7 motos reais da loja (fornecidas pelo cliente em fotos com modelo + preço) ficam no **banco**, via
+`supabase/seed/001_motos_demo.sql` — rodado pelo cliente no SQL Editor. As fotos são o material de
+marketing da própria loja, em `apps/web/public/motos/*.png` (o `getPublicUrl`, SDD-003, deixa passar
+chaves que já são URL absoluta ou caminho a partir da raiz `/…`, sem prefixar o bucket). Assim os
+hooks (`usePublishedVehicles`, `useVehicleBySlug`) leem tudo do Supabase normalmente, sem fallback
+no código. **Km zerado em todas**, a pedido do cliente; specs além de modelo/preço são aproximadas.
+Quando o cliente recadastrar pelo painel (fotos no bucket, dados confirmados), este seed e os PNGs
+locais podem ser removidos.
+
+Descartada a alternativa de mock client-side (array em `data/mockVehicles.ts` com fallback nos
+hooks) a pedido do cliente — ele quis o dado no banco de verdade.
+
 ## 2026-08-16 — Origem dos mockups
 
 O usuário forneceu 5 mockups prontos (`docs/design/screens/01-home-desktop.html` até
