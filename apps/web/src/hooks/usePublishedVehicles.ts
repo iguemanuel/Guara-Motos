@@ -12,6 +12,7 @@ export type VehicleSort = 'recent' | 'price_asc' | 'price_desc' | 'mileage_asc'
 
 export interface VehicleFilters {
   brand?: string
+  minPrice?: number
   maxPrice?: number
   maxMileage?: number
   minYear?: number
@@ -34,6 +35,9 @@ export function usePublishedVehicles(filters: VehicleFilters) {
 
       if (filters.brand) {
         query = query.eq('brand', filters.brand)
+      }
+      if (filters.minPrice !== undefined) {
+        query = query.gte('price', filters.minPrice)
       }
       if (filters.maxPrice !== undefined) {
         query = query.lte('price', filters.maxPrice)

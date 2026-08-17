@@ -68,13 +68,18 @@ mobile que vem do Instagram e do WhatsApp e decide pela foto e pelo preço.
   pelo WhatsApp); seção "Motos em destaque" reaproveitando `usePublishedVehicles({})` (até 3
   veículos, mesma ordenação featured-primeiro) com CTA "Ver estoque completo" — some quando não há
   veículo publicado.
-- **Catálogo (`/estoque`)**: hero curto + filtros + grid, comportamento abaixo.
+- **Catálogo (`/estoque`)**: hero compacto + layout de duas colunas — **sidebar de filtros** à
+  esquerda (fixa/sticky no desktop; vira drawer aberto por um botão "Filtros" no mobile) e coluna
+  principal com **toolbar** (contagem "Mostrando N motos" + ordenação) e o grid. Modelo visual
+  inspirado em standmotos.com.br/estoque (registrado na divergência do SDD-004).
 - Lista somente veículos com status `published`.
 - Card: foto de capa, título, ano, km, preço em destaque, selo de destaque quando `featured`.
 - Veículos `featured` aparecem primeiro; depois, mais recentes primeiro.
-- Filtros: marca (dropdown), tipo (dropdown, escondido enquanto houver só motos), faixa de preço
-  (slider), busca por texto. Filtros refletidos na query string para permitir compartilhar a busca.
-- Estado vazio com mensagem e botão de limpar filtros.
+- Filtros: marca (lista single-select), faixa de preço (mínimo/máximo), ano a partir de,
+  quilometragem (faixas "até X"), ordenação. Todos refletidos na query string
+  (`marca`, `preco_de`, `preco_ate`, `km_ate`, `ano_de`, `ordenar`) para permitir compartilhar a
+  busca. A ordenação é preservada ao limpar filtros.
+- Estado vazio com mensagem e botão de limpar filtros (só quando há filtro ativo).
 - Skeletons durante carregamento; nunca layout saltando.
 
 ## 5. Página do veículo

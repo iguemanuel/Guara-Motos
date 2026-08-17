@@ -1,68 +1,101 @@
-import { Dropdown, type DropdownChangeEvent } from 'primereact/dropdown'
 import { InputNumber, type InputNumberValueChangeEvent } from 'primereact/inputnumber'
 import { Button } from 'primereact/button'
-import type { VehicleFilters as VehicleFiltersState, VehicleSort } from '../hooks/usePublishedVehicles'
+import type { VehicleFilters as VehicleFiltersState } from '../hooks/usePublishedVehicles'
 
-const sortOptions: { label: string; value: VehicleSort }[] = [
-  { label: 'Mais recente', value: 'recent' },
-  { label: 'Menor preço', value: 'price_asc' },
-  { label: 'Maior preço', value: 'price_desc' },
-  { label: 'Menor km', value: 'mileage_asc' },
+// Faixas de "até X km" — single-select, mapeadas pra maxMileage no hook.
+const mileageOptions: { label: string; sub: string; value: number }[] = [
+  { label: 'Até 10.000 km', sub: 'Seminovas', value: 10000 },
+  { label: 'Até 30.000 km', sub: 'Pouco rodadas', value: 30000 },
+  { label: 'Até 50.000 km', sub: 'Uso moderado', value: 50000 },
+  { label: 'Até 100.000 km', sub: 'Todas', value: 100000 },
 ]
 
 interface VehicleFiltersProps {
   filters: VehicleFiltersState
   availableBrands: string[]
+  hasActiveFilters: boolean
   onChange: (updates: Partial<VehicleFiltersState>) => void
   onClear: () => void
 }
 
-export function VehicleFilters({ filters, availableBrands, onChange, onClear }: VehicleFiltersProps) {
-  const brandOptions = availableBrands.map((brand) => ({ label: brand, value: brand }))
-
+export function VehicleFilters({
+  filters,
+  availableBrands,
+  hasActiveFilters,
+  onChange,
+  onClear,
+}: VehicleFiltersProps) {
   return (
-    <div className="vehicle-filters">
-      <div className="field">
-        <label htmlFor="filtro-marca">Marca</label>
-        <Dropdown
-          inputId="filtro-marca"
-          value={filters.brand ?? null}
-          options={brandOptions}
-          onChange={(e: DropdownChangeEvent) => {
-            onChange({ brand: (e.value as string | null) ?? undefined })
-          }}
-          placeholder="Qualquer"
-          showClear
-        />
+    <div className="catalog-filters">
+      <div className="catalog-filters__header">
+        <span className="catalog-filters__title">
+          <i className="pi pi-sliders-h" aria-hidden="true" /> Filtros
+        </span>
+        {hasActiveFilters && (
+          <button type="button" className="catalog-filters__clear" onClick={onClear}>
+            Limpar tudo
+          </button>
+        )}
       </div>
-      <div className="field">
-        <label htmlFor="filtro-preco">Preço até</label>
-        <InputNumber
-          inputId="filtro-preco"
-          value={filters.maxPrice ?? null}
-          onValueChange={(e: InputNumberValueChangeEvent) => {
-            onChange({ maxPrice: e.value ?? undefined })
-          }}
-          mode="currency"
-          currency="BRL"
-          locale="pt-BR"
-          placeholder="Sem limite"
-        />
+
+      <div className="catalog-filters__section">
+        <span className="catalog-filters__label">Faixa de preço</span>
+        <div className="catalog-filters__price">
+          <InputNumber
+            inputId="filtro-preco-min"
+            value={filters.minPrice ?? null}
+            onValueChange={(e: InputNumberValueChangeEvent) => {
+              onChange({ minPrice: e.value ?? undefined })
+            }}
+            mode="currency"
+            currency="BRL"
+            locale="pt-BR"
+            placeholder="Mínimo"
+          />
+          <span className="catalog-filters__price-sep" aria-hidden="true">
+            —
+          </span>
+          <InputNumber
+            inputId="filtro-preco-max"
+            value={filters.maxPrice ?? null}
+            onValueChange={(e: InputNumberValueChangeEvent) => {
+              onChange({ maxPrice: e.value ?? undefined })
+            }}
+            mode="currency"
+            currency="BRL"
+            locale="pt-BR"
+            placeholder="Máximo"
+          />
+        </div>
       </div>
-      <div className="field">
-        <label htmlFor="filtro-km">Km até</label>
-        <InputNumber
-          inputId="filtro-km"
-          value={filters.maxMileage ?? null}
-          onValueChange={(e: InputNumberValueChangeEvent) => {
-            onChange({ maxMileage: e.value ?? undefined })
-          }}
-          suffix=" km"
-          placeholder="Sem limite"
-        />
-      </div>
-      <div className="field">
-        <label htmlFor="filtro-ano">Ano a partir de</label>
+
+      {availableBrands.length > 0 && (
+        <div className="catalog-filters__section">
+          <span className="catalog-filters__label">Marca</span>
+          <div className="catalog-filters__options">
+            {availableBrands.map((brand) => {
+              const active = filters.brand === brand
+              return (
+                <button
+                  key={brand}
+                  type="button"
+                  className={`catalog-filters__opt${active ? ' catalog-filters__opt--active' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => {
+                    onChange({ brand: active ? undefined : brand })
+                  }}
+                >
+                  <span className="catalog-filters__opt-check" aria-hidden="true" />
+                  <span className="catalog-filters__opt-label">{brand}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      <div className="catalog-filters__section">
+        <span className="catalog-filters__label">Ano a partir de</span>
         <InputNumber
           inputId="filtro-ano"
           value={filters.minYear ?? null}
@@ -70,21 +103,45 @@ export function VehicleFilters({ filters, availableBrands, onChange, onClear }: 
             onChange({ minYear: e.value ?? undefined })
           }}
           useGrouping={false}
-          placeholder="Qualquer"
+          placeholder="Qualquer ano"
         />
       </div>
-      <div className="field">
-        <label htmlFor="filtro-ordenar">Ordenar por</label>
-        <Dropdown
-          inputId="filtro-ordenar"
-          value={filters.sortBy ?? 'recent'}
-          options={sortOptions}
-          onChange={(e: DropdownChangeEvent) => {
-            onChange({ sortBy: e.value as VehicleSort })
-          }}
-        />
+
+      <div className="catalog-filters__section">
+        <span className="catalog-filters__label">Quilometragem</span>
+        <div className="catalog-filters__options">
+          {mileageOptions.map((option) => {
+            const active = filters.maxMileage === option.value
+            return (
+              <button
+                key={option.value}
+                type="button"
+                className={`catalog-filters__opt${active ? ' catalog-filters__opt--active' : ''}`}
+                aria-pressed={active}
+                onClick={() => {
+                  onChange({ maxMileage: active ? undefined : option.value })
+                }}
+              >
+                <span className="catalog-filters__opt-check" aria-hidden="true" />
+                <span className="catalog-filters__opt-body">
+                  <span className="catalog-filters__opt-label">{option.label}</span>
+                  <span className="catalog-filters__opt-sub">{option.sub}</span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
       </div>
-      <Button label="Limpar" text onClick={onClear} />
+
+      {hasActiveFilters && (
+        <Button
+          label="Limpar filtros"
+          icon="pi pi-times"
+          outlined
+          className="catalog-filters__clear-btn"
+          onClick={onClear}
+        />
+      )}
     </div>
   )
 }
