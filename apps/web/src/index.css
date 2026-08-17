@@ -41,22 +41,14 @@ a {
 .layout__brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 800;
-  font-size: 20px;
-  text-decoration: none;
-  letter-spacing: 0.02em;
   flex-shrink: 0;
+  text-decoration: none;
 }
 
-.layout__badge {
-  background: var(--primary-color);
-  color: #161413;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 2px 8px;
+.layout__brand img {
+  display: block;
+  height: 40px;
+  width: auto;
 }
 
 .layout__nav {
@@ -105,7 +97,15 @@ a {
   flex-shrink: 0;
 }
 
-.layout__whatsapp .p-button,
+/* WhatsApp do cabeçalho: botão só-ícone, circular e de tamanho fixo (mesma
+   altura do resto das ações da navbar). O texto ficou só no drawer/rodapé. */
+.layout__whatsapp .p-button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
+}
+
 .layout__sidebar-whatsapp .p-button {
   min-height: 44px;
 }
@@ -150,49 +150,22 @@ a {
 }
 
 @media (max-width: 768px) {
-  .layout__nav--desktop,
-  .layout__whatsapp .p-button-label {
+  .layout__nav--desktop {
     display: none;
   }
 
   .layout__menu-toggle {
     display: inline-flex;
   }
-
-  .layout__whatsapp .p-button {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    justify-content: center;
-  }
 }
 
+/* O miolo do site segue o tema escuro global (dark.css) — o antigo re-escopo
+   de variáveis pra tema claro foi removido em 2026-08 quando o site inteiro
+   migrou pro visual escuro "premium" (referência: standmotos.com.br). */
 .layout__main {
   flex: 1;
   width: 100%;
   box-sizing: border-box;
-
-  /* Fundo branco full-bleed no conteúdo principal — cabeçalho e rodapé
-     continuam lendo o tema escuro global (dark.css). Variáveis CSS seguem a
-     cascata do DOM, então tudo dentro de .layout__main (inclusive
-     componentes do PrimeReact que de fato leem var(...)) passa a usar estes
-     valores claros, iguais aos de packages/shared/src/theme/light.css.
-     Nem todo componente do PrimeReact lê essas variáveis — ver os overrides
-     explícitos de .p-inputtext/.p-dropdown mais abaixo. */
-  --surface-ground: #f3f2f2;
-  --surface-section: #f3f2f2;
-  --surface-card: #eae9e9;
-  --surface-overlay: #eae9e9;
-  --surface-border: color-mix(in srgb, #201e1d 40%, transparent);
-  --surface-hover: color-mix(in srgb, #201e1d 6%, transparent);
-  --text-color: #201e1d;
-  --text-color-secondary: color-mix(in srgb, #201e1d 70%, transparent);
-  --highlight-bg: rgba(236, 48, 19, 0.16);
-  --highlight-text-color: #201e1d;
-  --elevation-sm: 0 1px 2px color-mix(in srgb, #2d2b2b 14%, transparent);
-  --elevation-md: 0 3px 10px color-mix(in srgb, #2d2b2b 16%, transparent);
-  --elevation-lg: 0 12px 32px color-mix(in srgb, #2d2b2b 22%, transparent);
-
   background: var(--surface-ground);
   color: var(--text-color);
 }
@@ -205,67 +178,58 @@ a {
 }
 
 /* O tema lara-dark-indigo grava cor de fundo de campo de formulário como hex
-   literal (ex.: background:#111827), não como var(--surface-*) — sobrescrever
-   a variável não é suficiente aqui, é preciso sobrescrever a regra mesmo. */
-.layout__main .p-inputtext,
-.layout__main .p-dropdown,
-.layout__main input.p-inputnumber-input {
+   literal (ex.: background:#111827, azul-marinho), não como var(--surface-*) —
+   sobrescrever a variável não é suficiente aqui, é preciso sobrescrever a
+   regra mesmo pra manter os campos na nossa paleta neutra. Regras globais (não
+   escopadas a .layout__main) porque alguns componentes — Dropdown panel,
+   drawer de filtros do catálogo — são renderizados via portal no <body>. */
+.p-inputtext,
+.p-dropdown,
+input.p-inputnumber-input {
   background: var(--surface-card);
   color: var(--text-color);
   border-color: var(--surface-border);
 }
 
-/* O texto de placeholder do Dropdown ("Qualquer", "Sem limite") e a setinha
-   também têm cor branca fixa no tema — mesmo problema do fundo, corrigido do
-   mesmo jeito. */
-.layout__main .p-dropdown .p-dropdown-label.p-placeholder,
-.layout__main .p-dropdown .p-dropdown-trigger {
+.p-dropdown .p-dropdown-label.p-placeholder,
+.p-dropdown .p-dropdown-trigger {
   color: var(--text-color-secondary);
 }
 
-/* O placeholder nativo do <input> (usado pelo InputNumber) também tem regra
-   global no tema (::-webkit-input-placeholder { color: rgba(255,255,255,.6) }),
-   sem nem estar amarrada a uma classe — mesma causa raiz, terceira camada. */
-.layout__main input.p-inputnumber-input::placeholder {
+input.p-inputnumber-input::placeholder {
   color: var(--text-color-secondary);
   opacity: 1;
 }
 
-/* Tira de miniaturas da Galleria (página do veículo) vem com fundo preto
-   quase opaco fixo no tema — pensado pra visualização em tela cheia, destoa
-   da seção clara. Mesma causa raiz de sempre: cor em hex literal. */
-.layout__main .p-galleria-thumbnail-container {
+.p-galleria-thumbnail-container {
   background: var(--surface-card);
 }
 
-.layout__main .p-galleria-thumbnail-prev,
-.layout__main .p-galleria-thumbnail-next {
+.p-galleria-thumbnail-prev,
+.p-galleria-thumbnail-next {
   color: var(--text-color-secondary);
 }
 
-.layout__main .p-galleria-thumbnail-prev:hover,
-.layout__main .p-galleria-thumbnail-next:hover {
+.p-galleria-thumbnail-prev:hover,
+.p-galleria-thumbnail-next:hover {
   background: var(--surface-hover);
   color: var(--text-color);
 }
 
-/* O painel do Dropdown é renderizado via portal fora de .layout__main (padrão
-   do PrimeReact é anexar ao <body>), então não dá pra escopar por
-   descendência nem confiar em var(--surface-card) (fora de .layout__main ela
-   resolve pro tema escuro global) — valores literais, iguais aos do bloco
-   .layout__main acima. Seguro aqui porque este app só tem dropdown no
-   contexto claro. */
+/* O painel do Dropdown (portal no <body>) também vem azul-marinho fixo do
+   tema — valores da nossa paleta escura neutra. */
 .p-dropdown-panel {
-  background: #eae9e9;
-  color: #201e1d;
+  background: #1e1e21;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .p-dropdown-item {
-  color: #201e1d;
+  color: rgba(255, 255, 255, 0.87);
 }
 
 .p-dropdown-item:hover {
-  background: color-mix(in srgb, #201e1d 6%, transparent);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .site-footer {
@@ -300,8 +264,12 @@ a {
   line-height: 1.5;
 }
 
-.site-footer__brand p:first-child {
-  margin-bottom: 12px;
+.site-footer .layout__brand img {
+  height: 52px;
+}
+
+.site-footer__brand p {
+  margin-top: 12px;
 }
 
 .site-footer__nav {
@@ -314,12 +282,68 @@ a {
   color: var(--text-color);
 }
 
-.site-footer__contact .p-button {
-  margin: 8px 0 4px;
+.site-footer__social {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.site-footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--surface-border);
+  border-radius: 50%;
+  font-size: 16px;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.site-footer a.site-footer__social-link--instagram {
+  color: #e4405f;
+  border-color: color-mix(in srgb, #e4405f 45%, transparent);
+}
+
+.site-footer a.site-footer__social-link--facebook {
+  color: #1877f2;
+  border-color: color-mix(in srgb, #1877f2 45%, transparent);
+}
+
+.site-footer a.site-footer__social-link--whatsapp {
+  color: #25d366;
+  border-color: color-mix(in srgb, #25d366 45%, transparent);
+}
+
+.site-footer a.site-footer__social-link--instagram:hover {
+  color: #ffffff;
+  background: #e4405f;
+  border-color: #e4405f;
+}
+
+.site-footer a.site-footer__social-link--facebook:hover {
+  color: #ffffff;
+  background: #1877f2;
+  border-color: #1877f2;
+}
+
+.site-footer a.site-footer__social-link--whatsapp:hover {
+  color: #ffffff;
+  background: #25d366;
+  border-color: #25d366;
 }
 
 .site-footer__phone {
-  font-size: 13px;
+  display: inline-block;
+  margin: 4px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.site-footer__phone:hover {
+  color: var(--primary-color);
 }
 
 .site-footer__bottom {
@@ -342,65 +366,149 @@ a {
   }
 }
 
+/* Hero escuro "premium" (referência standmotos): quase-preto com brilho
+   radial avermelhado e grade sutil por cima, título gigante em caixa alta.
+   Full-bleed: escapa do max-width:1200px de .layout__main e preenche a
+   largura inteira da viewport. */
 .hero {
-  /* Full-bleed: escapa do max-width:1200px de .layout__main e preenche a
-     largura inteira da viewport, independente de onde a página faz scroll. */
+  position: relative;
+  overflow: hidden;
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   margin-top: -24px;
-  background: var(--primary-color);
+  background:
+    radial-gradient(ellipse 75% 70% at 75% 35%, rgba(236, 48, 19, 0.18) 0%, transparent 65%),
+    linear-gradient(180deg, #1a0908 0%, var(--surface-ground) 100%);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+/* Grade fina por cima do gradiente, mesmo recurso do site de referência —
+   dá textura sem imagem. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
 }
 
 .hero__inner {
+  position: relative;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 56px 24px;
+  padding: 88px 24px;
   box-sizing: border-box;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: var(--primary-color);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero__eyebrow::before {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 2px;
+  background: var(--primary-color);
+  box-shadow: 0 0 12px rgba(236, 48, 19, 0.5);
 }
 
 .hero h1 {
   margin: 0;
   color: #ffffff;
-  font-size: 44px;
-  line-height: 1.1;
-  max-width: 720px;
+  font-size: clamp(40px, 7vw, 68px);
+  font-weight: 800;
+  line-height: 0.98;
+  text-transform: uppercase;
+  max-width: 780px;
 }
 
 .hero p {
-  color: #ffffff;
-  opacity: 0.92;
+  color: rgba(255, 255, 255, 0.72);
   font-size: 17px;
+  line-height: 1.6;
   max-width: 520px;
-  margin: 14px 0 0;
+  margin: 20px 0 0;
 }
 
 .hero__cta {
   display: inline-block;
-  margin-top: 24px;
+  margin-top: 28px;
   text-decoration: none;
 }
 
+/* CTA principal do hero: maior e mais "encorpado" que os botões padrão, com
+   brilho vermelho mais forte — é a chamada principal da página. */
 .hero__cta .p-button {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: var(--primary-color);
+  padding: 16px 34px;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  box-shadow: 0 8px 28px rgba(236, 48, 19, 0.35);
 }
 
-.hero__cta .p-button:not(:disabled):hover {
-  background: color-mix(in srgb, #ffffff 88%, transparent);
-  border-color: #ffffff;
-  color: var(--primary-color);
+.hero__cta .p-button .p-button-icon {
+  transition: transform 0.25s ease;
 }
 
-/* Full-bleed escuro, mesmo tratamento de .services/.location — texto usa
-   branco literal em vez de var(...) pelo mesmo motivo dos outros: aqui dentro
-   var(--text-color) resolveria pro tema claro escopado em .layout__main. */
+.hero__cta .p-button:not(:disabled):hover .p-button-icon {
+  transform: translateX(4px);
+}
+
+/* Rótulo de seção (padrão da referência): texto pequeno vermelho em caixa
+   alta com um traço antes, seguido de um título grande em caixa alta. */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary-color);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-tag::before {
+  content: '';
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--primary-color);
+}
+
+.section-title {
+  margin: 8px 0 0;
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+.home-section-header {
+  margin-bottom: 24px;
+}
+
+/* Faixa de confiança logo abaixo do hero: itens em cards escuros com borda
+   sutil, no ritmo da referência. */
 .trust-points {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-  background: #161413;
+  background: var(--surface-section);
+  border-bottom: 1px solid var(--surface-border);
 }
 
 .trust-points__inner {
@@ -410,13 +518,20 @@ a {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 16px;
 }
 
 @media (min-width: 768px) {
   .trust-points__inner {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+.trust-points__item {
+  padding: 20px;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
 }
 
 .trust-points__item i {
@@ -426,27 +541,31 @@ a {
 
 .trust-points__item h3 {
   margin: 12px 0 4px;
-  font-size: 16px;
-  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-color);
 }
 
 .trust-points__item p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-color-secondary);
   font-size: 14px;
 }
 
-/* Seção de serviços da home: fundo escuro proposital, quebrando o tema claro
-   de .layout__main (mesma técnica de full-bleed do .hero, mas com cores
-   literais em vez de var(...), já que aqui queremos o oposto do que
-   .layout__main define). --primary-color não é sobrescrita em .layout__main,
-   então o ícone e o CTA continuam vermelhos sem override extra. */
+/* Seção de serviços: faixa levemente mais clara que o fundo da página, com
+   bordas sutis separando do resto (padrão da referência). */
 .services {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-  background: #161413;
-  color: #ffffff;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(236, 48, 19, 0.07) 0%, transparent 58%),
+    var(--surface-section);
+  border-top: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--surface-border);
+  color: var(--text-color);
 }
 
 /* Qualquer uma dessas faixas full-bleed pode acabar sendo a última da home
@@ -479,18 +598,15 @@ a {
   margin-bottom: 40px;
 }
 
-.services__header h2 {
-  margin: 0 0 12px;
-  font-size: 26px;
-  line-height: 1.25;
-  text-transform: uppercase;
+.services__header .section-title {
   max-width: 560px;
 }
 
 .services__header p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.72);
+  margin: 12px 0 0;
+  color: var(--text-color-secondary);
   max-width: 480px;
+  line-height: 1.6;
 }
 
 .services__cta {
@@ -512,7 +628,12 @@ a {
 
 .services__item {
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid var(--surface-border);
+  transition: border-color 0.25s ease;
+}
+
+.services__item:hover {
+  border-top-color: rgba(236, 48, 19, 0.55);
 }
 
 .services__item i {
@@ -530,13 +651,13 @@ a {
 
 .services__item p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-color-secondary);
   font-size: 14px;
 }
 
 /* Reviews, localização e Instagram: cada um é uma faixa full-bleed própria
-   (mesma técnica de .hero/.services), pra marcar visualmente cada seção como
-   um bloco à parte. */
+   (mesma técnica de .hero/.services), alternando entre o fundo da página e a
+   faixa levemente mais clara pra marcar cada seção como um bloco à parte. */
 .reviews,
 .location,
 .instagram {
@@ -545,18 +666,22 @@ a {
   margin-right: calc(50% - 50vw);
 }
 
+/* Alternância clara ground → section → ground pra separar cada faixa da
+   vizinha (reviews e instagram antes compartilhavam o mesmo fundo e coladas
+   pareciam uma seção só). */
 .reviews,
 .location {
-  background: #ffffff;
+  background: var(--surface-ground);
 }
 
 .instagram {
-  background: #161413;
-  color: #ffffff;
+  background: var(--surface-section);
+  border-top: 1px solid var(--surface-border);
+  border-bottom: 1px solid var(--surface-border);
 }
 
-.instagram .vehicle-grid__title {
-  color: rgba(255, 255, 255, 0.72);
+.location {
+  border-top: 1px solid var(--surface-border);
 }
 
 .reviews__inner,
@@ -596,9 +721,10 @@ a {
 }
 
 .instagram__content p {
-  margin: 8px 0 20px;
-  color: rgba(255, 255, 255, 0.7);
+  margin: 12px 0 20px;
+  color: var(--text-color-secondary);
   max-width: 420px;
+  line-height: 1.6;
 }
 
 .instagram__content a {
@@ -638,9 +764,11 @@ a {
   gap: 12px;
   padding: 24px;
   width: 100%;
-  background: var(--surface-ground);
-  box-shadow: var(--elevation-sm);
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
   border-top: 3px solid var(--primary-color);
+  border-radius: 12px;
+  box-shadow: var(--elevation-sm);
 }
 
 .reviews__stars {
@@ -708,10 +836,14 @@ a {
 .location__map {
   width: 100%;
   height: 460px;
-  border: 0;
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
   display: block;
   margin-top: 24px;
-  box-shadow: var(--elevation-sm);
+  box-shadow: var(--elevation-md);
+  /* O embed do Google Maps é sempre claro — sem filtro ele vira um "flash"
+     branco gigante no meio do tema escuro. */
+  filter: invert(90%) hue-rotate(180deg) contrast(0.9);
 }
 
 @media (max-width: 640px) {
@@ -720,48 +852,308 @@ a {
   }
 }
 
-.instagram__videos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+.instagram__media {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-rows: 1fr 1fr;
   gap: 12px;
+  min-height: 360px;
 }
 
 .instagram__item {
-  display: block;
-  width: 220px;
-  max-width: 100%;
-  aspect-ratio: 9 / 16;
   overflow: hidden;
-  background: var(--surface-ground);
-  box-shadow: var(--elevation-sm);
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  box-shadow: var(--elevation-md);
+  min-height: 0;
 }
 
-.instagram__item video {
+.instagram__item--video {
+  grid-row: 1 / span 2;
+}
+
+.instagram__item video,
+.instagram__item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
-.vehicle-filters {
+@media (max-width: 640px) {
+  .instagram__media {
+    grid-template-columns: 1fr 1fr;
+    min-height: 280px;
+  }
+
+  .instagram__item--video {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .instagram__item--photo {
+    aspect-ratio: 1;
+  }
+}
+
+/* ── Catálogo (/estoque) — modelo standmotos: hero compacto, sidebar de
+   filtros à esquerda e coluna principal com toolbar (contagem + ordenação) ── */
+.catalog-hero {
+  position: relative;
+  overflow: hidden;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: -24px;
+  margin-bottom: 32px;
+  background:
+    radial-gradient(ellipse 70% 80% at 80% 30%, rgba(236, 48, 19, 0.16) 0%, transparent 60%),
+    linear-gradient(180deg, #1a0908 0%, var(--surface-ground) 100%);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.catalog-hero__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  box-sizing: border-box;
+}
+
+.catalog-hero__title {
+  margin: 8px 0 0;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.catalog-hero p {
+  margin: 14px 0 0;
+  color: var(--text-color-secondary);
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .catalog-layout {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+/* Sidebar de filtros só aparece fixa a partir do desktop; no mobile ela vira
+   um drawer aberto pelo botão "Filtros" da toolbar. */
+.catalog-layout__sidebar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .catalog-layout__sidebar {
+    display: block;
+    position: sticky;
+    top: 88px;
+  }
+}
+
+.catalog-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  align-items: end;
-  padding: 0 0 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
   margin-bottom: 24px;
   border-bottom: 1px solid var(--surface-border);
 }
 
-.vehicle-filters .field {
+.catalog-toolbar__info {
+  font-size: 14px;
+  color: var(--text-color-secondary);
+}
+
+.catalog-toolbar__info strong {
+  color: var(--text-color);
+}
+
+.catalog-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botão que abre o drawer de filtros — some no desktop, onde a sidebar já
+   está visível. */
+@media (min-width: 1024px) {
+  .catalog-toolbar__filter-btn {
+    display: none;
+  }
+}
+
+/* ── Sidebar de filtros (compartilhada entre a coluna fixa e o drawer) ── */
+.catalog-filters__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.catalog-filters__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+.catalog-filters__clear {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--primary-color);
+}
+
+.catalog-filters__clear:hover {
+  text-decoration: underline;
+}
+
+.catalog-filters__section {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.catalog-filters__section:last-of-type {
+  border-bottom: 0;
+}
+
+.catalog-filters__label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-color-secondary);
+}
+
+.catalog-filters__price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.catalog-filters__price .p-inputnumber {
+  flex: 1;
+  min-width: 0;
+}
+
+.catalog-filters__price .p-inputnumber-input {
+  width: 100%;
+}
+
+.catalog-filters__price-sep {
+  color: var(--text-color-secondary);
+}
+
+.catalog-filters .p-inputtext {
+  width: 100%;
+}
+
+.catalog-filters__options {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.vehicle-filters label {
-  font-size: 13px;
+.catalog-filters__opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-color);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.catalog-filters__opt:hover {
+  background: var(--surface-hover);
+}
+
+.catalog-filters__opt--active {
+  background: var(--highlight-bg);
+  border-color: rgba(236, 48, 19, 0.45);
+}
+
+.catalog-filters__opt-check {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--surface-border);
+  border-radius: 4px;
+  position: relative;
+}
+
+.catalog-filters__opt--active .catalog-filters__opt-check {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.catalog-filters__opt--active .catalog-filters__opt-check::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.catalog-filters__opt-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.catalog-filters__opt-label {
+  font-size: 14px;
+}
+
+.catalog-filters__opt-sub {
+  font-size: 12px;
   color: var(--text-color-secondary);
+}
+
+.catalog-filters__clear-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.catalog-filters-drawer .catalog-filters__header {
+  display: none;
 }
 
 .vehicle-grid__title {
@@ -792,17 +1184,41 @@ a {
   }
 }
 
+/* No catálogo o grid divide o espaço com a sidebar, então se adapta à largura
+   disponível (2 colunas em telas médias, 3 quando sobra espaço) em vez de
+   depender só do breakpoint da viewport. */
+.vehicle-grid--catalog {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+@media (min-width: 768px) {
+  .vehicle-grid--catalog {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .vehicle-grid--catalog {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
 .vehicle-card {
   display: flex;
   flex-direction: column;
   height: 100%;
   background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  overflow: hidden;
   box-shadow: var(--elevation-sm);
-  transition: box-shadow 0.15s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .vehicle-card:hover {
-  box-shadow: var(--elevation-md);
+  transform: translateY(-4px);
+  border-color: rgba(236, 48, 19, 0.55);
+  box-shadow: var(--elevation-md), 0 0 24px rgba(236, 48, 19, 0.12);
 }
 
 .vehicle-card__image-link {

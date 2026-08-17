@@ -1,9 +1,22 @@
 # SDD-004 — Design system e tema PrimeReact
 
 Status: Em implementação
-Versão: 0.2
-Atualizado: 2026-08-16
+Versão: 0.3
+Atualizado: 2026-08-17
 Depende de: SDD-000
+
+**Divergência registrada (2026-08-17, 2)**: a pedido do cliente, o painel administrativo
+(`apps/admin`) passou a usar o mesmo tema escuro do site público (`lara-dark-indigo` + `dark.css`),
+incluindo a logo da Guará no login e no cabeçalho. O `light.css` deixa de ser carga do admin.
+
+**Divergência registrada (2026-08-17)**: a pedido do cliente, o site público abandonou o miolo em
+tema claro (seções brancas entre header/footer escuros) e adotou **tema escuro integral "premium"**,
+usando standmotos.com.br como referência visual: fundos quase-pretos neutros (`#0f0f10` ground,
+`#121214` section, `#1e1e21` card), bordas em branco translúcido (`rgba(255,255,255,.08)`), títulos
+grandes em caixa alta, rótulos de seção vermelhos com traço (`.section-tag`), botões em caixa alta
+com gradiente vermelho e brilho, e cards com raio 12px e hover com borda avermelhada. Tokens
+atualizados em `packages/shared/src/theme/dark.css`. O re-escopo de
+variáveis claras que existia em `.layout__main` (apps/web) foi removido.
 
 ## 1. Contexto e objetivo
 
@@ -30,10 +43,10 @@ loja; o painel prioriza clareza e velocidade de cadastro.
 | Base | Variáveis CSS do tema `lara-dark-indigo`/`lara-light-indigo`, sobrescritas em `packages/shared/src/theme/{dark,light}.css` |
 | Ícones | PrimeIcons |
 | CSS extra | CSS Modules pontual; sem Tailwind, para não duplicar sistema de estilo |
-| Modo escuro | Site público: tema escuro como padrão; painel: claro |
+| Modo escuro | Site público e painel: tema escuro |
 
-Justificativa do tema escuro no site: catálogo de veículos ganha destaque com fundo escuro e fotos
-em evidência. O painel claro reduz fadiga em formulários longos.
+Justificativa do tema escuro: catálogo ganha destaque com fundo escuro e fotos em evidência; o
+painel segue a mesma identidade da loja, a pedido do cliente.
 
 **Por que não `definePreset(Aura, ...)`**: esse sistema de tokens só existe no PrimeReact 11
 (`@primeuix/themes`). Confirmado direto no npm/GitHub: a partir da v11 o pacote deixou de ser MIT —
@@ -59,8 +72,7 @@ Os valores finais vêm dos mockups em `docs/design/screens/`, extraídos para
 Tokens definidos:
 
 - Cor primária (marca): `#ec3013`, com rampa 100–900 para variações de destaque/hover.
-- Escala neutra de superfícies (fundo, card, borda): rampa 100–900, com tema claro (painel) e
-  escuro (site) trocando só `bg`/`surface`/`text`/`divider`.
+- Escala neutra de superfícies (fundo, card, borda): rampa 100–900 no tema escuro (site e painel).
 - Cores de status (`draft`/`published`/`sold`): **sem token de marca dedicado** — os mockups não
   definem cor de status (paleta é vermelho/laranja/neutro, sem verde). Usar a prop `severity` do
   componente `Tag` do PrimeReact (`secondary`/`success`/`danger`, já vêm no tema base). Cuidado:

@@ -1,8 +1,11 @@
 /*
- * Override de tema para PrimeReact (site público, apps/web).
+ * Override de tema para PrimeReact (site público e painel admin).
  * Importar DEPOIS de um tema base "lara-dark-*" do PrimeReact — a cascata de
  * variáveis CSS faz esses valores vencerem os do tema base.
- * Fonte dos valores: docs/design/tokens.json (extraído de docs/design/screens/).
+ * Fonte dos valores: docs/design/tokens.json (extraído de docs/design/screens/),
+ * escurecidos em 2026-08 pra paleta "premium" de referência (standmotos.com.br):
+ * fundos quase-pretos neutros, bordas em branco translúcido, vermelho de marca
+ * mantido (#ec3013).
  *
  * Convenção do PrimeReact: no tema escuro, a escala --surface-0..900 é
  * invertida (0 = mais escuro, 900 = mais claro) — por isso a rampa neutra
@@ -14,22 +17,22 @@
   --primary-color: #ec3013;
   --primary-color-text: #fff2ef;
 
-  --text-color: #f3f2f2;
-  --text-color-secondary: color-mix(in srgb, #f3f2f2 70%, transparent);
+  --text-color: #ffffff;
+  --text-color-secondary: rgba(255, 255, 255, 0.72);
 
-  --surface-ground: #161413;
-  --surface-section: #161413;
-  --surface-card: #201e1d;
-  --surface-overlay: #201e1d;
-  --surface-border: color-mix(in srgb, #f3f2f2 35%, transparent);
-  --surface-hover: color-mix(in srgb, #f3f2f2 8%, transparent);
+  --surface-ground: #0f0f10;
+  --surface-section: #121214;
+  --surface-card: #1e1e21;
+  --surface-overlay: #242428;
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --surface-hover: rgba(255, 255, 255, 0.06);
 
-  --surface-a: #201e1d;
-  --surface-b: #161413;
-  --surface-c: color-mix(in srgb, #f3f2f2 35%, transparent);
+  --surface-a: #1e1e21;
+  --surface-b: #0f0f10;
+  --surface-c: rgba(255, 255, 255, 0.08);
   --surface-d: #605d5d;
-  --surface-e: #201e1d;
-  --surface-f: #201e1d;
+  --surface-e: #1e1e21;
+  --surface-f: #1e1e21;
 
   --surface-0: #2d2b2b;
   --surface-50: #444141;
@@ -59,6 +62,15 @@
   color-scheme: dark;
 }
 
+/* Tipografia "racing" dos botões (referência standmotos): caixa alta, peso
+   forte e canto quase reto. Escopado ao tema escuro (site e painel). */
+.p-button {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 4px;
+}
+
 /* O Button do PrimeReact, em TODAS as variantes (cheio, outlined, text),
    grava a cor em hex literal (#818cf8 e tons de índigo pro hover/active),
    nunca var(--primary-color) — confirmado com grep, a variável não é lida
@@ -67,21 +79,34 @@
    variantes com severity (success/danger/secondary etc.) — usam cores
    semânticas do próprio PrimeReact de propósito. */
 .p-button:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(.p-button-outlined):not(.p-button-text) {
-  background: var(--primary-color);
-  border-color: var(--primary-color);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--primary-color) 82%, white) 0%,
+    var(--primary-color) 45%,
+    color-mix(in srgb, var(--primary-color) 72%, black) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.12);
   color: var(--primary-color-text);
+  box-shadow: 0 4px 18px rgba(236, 48, 19, 0.18);
 }
 
 .p-button:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(.p-button-outlined):not(.p-button-text):not(:disabled):hover {
-  background: color-mix(in srgb, var(--primary-color) 85%, black);
-  border-color: color-mix(in srgb, var(--primary-color) 85%, black);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--primary-color) 90%, white) 0%,
+    var(--primary-color) 55%,
+    color-mix(in srgb, var(--primary-color) 80%, black) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.2);
   color: var(--primary-color-text);
+  box-shadow: 0 6px 24px rgba(236, 48, 19, 0.32);
 }
 
 .p-button:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(.p-button-outlined):not(.p-button-text):not(:disabled):active {
   background: color-mix(in srgb, var(--primary-color) 70%, black);
-  border-color: color-mix(in srgb, var(--primary-color) 70%, black);
+  border-color: rgba(255, 255, 255, 0.12);
   color: var(--primary-color-text);
+  box-shadow: none;
 }
 
 .p-button.p-button-outlined:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast) {

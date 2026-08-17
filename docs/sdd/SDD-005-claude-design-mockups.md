@@ -75,7 +75,7 @@ Contexto:
 - A implementação será feita em React com a biblioteca PrimeReact (tema customizado sobre a base
   `lara-*`), então use padrões de componente compatíveis: cards, data table, galleria, dropdown,
   tag, button.
-- Tema escuro no site público; tema claro no painel administrativo.
+- Tema escuro no site público e no painel administrativo.
 
 Requisitos:
 - Mobile-first, largura de referência {LARGURA}.

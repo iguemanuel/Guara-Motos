@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
@@ -27,27 +27,20 @@ a {
   max-width: 360px;
   background: var(--surface-card);
   border-top: 4px solid var(--primary-color);
-  box-shadow: 0 12px 32px color-mix(in srgb, #2d2b2b 18%, transparent);
+  box-shadow: var(--elevation-lg);
   padding: 32px;
   box-sizing: border-box;
 }
 
 .login-card__brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 800;
-  font-size: 22px;
+  display: block;
+  margin-bottom: 4px;
 }
 
-.login-card__badge {
-  background: var(--primary-color);
-  color: #161413;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 2px 8px;
+.login-card__brand img {
+  display: block;
+  height: 48px;
+  width: auto;
 }
 
 .login-card__subtitle {
@@ -96,13 +89,30 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
+  padding: 12px 24px;
   border-bottom: 1px solid var(--surface-border);
+  background: var(--surface-card);
 }
 
 .admin-layout__brand {
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   text-decoration: none;
+}
+
+.admin-layout__brand img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+.admin-layout__brand-label {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-color-secondary);
 }
 
 .admin-layout__main {
@@ -188,8 +198,23 @@ a {
 .vehicle-form {
   display: flex;
   flex-direction: column;
+  gap: 24px;
+  max-width: 880px;
+}
+
+.vehicle-form__section h2 {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-color-secondary);
+}
+
+.vehicle-form__grid {
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 16px;
-  max-width: 640px;
 }
 
 .vehicle-form .field {
@@ -198,8 +223,30 @@ a {
   gap: 4px;
 }
 
+.vehicle-form .p-autocomplete,
+.vehicle-form .p-dropdown,
+.vehicle-form .p-inputnumber,
+.vehicle-form .p-inputtextarea {
+  width: 100%;
+}
+
+.vehicle-form__hint {
+  color: var(--text-color-secondary);
+  font-size: 12px;
+}
+
 .vehicle-form__photos-hint {
   color: var(--text-color-secondary);
+}
+
+@media (min-width: 768px) {
+  .vehicle-form__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vehicle-form__full {
+    grid-column: 1 / -1;
+  }
 }
 
 .spec-row {

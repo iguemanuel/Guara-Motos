@@ -45,6 +45,18 @@ Aura. Tokens de marca aplicados via override de variáveis CSS que os temas `lar
 expõem (`--primary-color`, `--surface-*`, `--text-color`, `--border-radius`, `--font-family`
 etc.), em `packages/shared/src/theme/{dark,light}.css`. Detalhes técnicos em SDD-004 §3/§4.
 
+## 2026-08-17 — Site público migrou pra tema escuro integral "premium"
+
+A pedido do cliente, o miolo claro do site público (seções brancas entre header/footer escuros)
+foi substituído por tema escuro integral, usando **standmotos.com.br** como referência visual:
+fundos quase-pretos neutros (`#0f0f10`/`#121214`/`#1e1e21`), bordas em branco translúcido,
+títulos grandes em caixa alta, rótulos de seção vermelhos com traço (`.section-tag`), botões em
+caixa alta com gradiente vermelho e cards com raio 12px + hover com borda avermelhada. O vermelho
+de marca (`#ec3013`) foi mantido — não adotamos o vermelho da referência. Tokens em
+`packages/shared/src/theme/dark.css`; admin (light.css) intacto. Detalhes na nota de divergência
+do SDD-004. O mapa do Google (embed sempre claro) recebeu `filter: invert(90%) hue-rotate(180deg)`
+pra não estourar um bloco branco no meio do tema escuro.
+
 ## 2026-08-16 — Núcleo do site público (SDD-003 + SDD-007) implementado
 
 Implementado `StorageAdapter`/`SupabaseStorageAdapter` (SDD-003) e as telas reais do site público
