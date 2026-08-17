@@ -1,11 +1,15 @@
 # SDD-006 — Painel administrativo (CRUD + upload)
 
 Status: Em implementação
-Versão: 0.2
-Atualizado: 2026-08-16
+Versão: 0.3
+Atualizado: 2026-08-17
 Depende de: SDD-002, SDD-003, SDD-004
 
 **Divergências registradas** (AGENTS.md §1):
+- **Formulário de inclusão mais guiado (2026-08-17)** — marca, cilindrada e cor viram AutoComplete
+  com lista pronta (ainda aceita valor livre); ano, câmbio e tipo em Dropdown. Título é preenchido
+  sozinho com marca + modelo + ano. Cilindrada/cor/câmbio vão em `specs` com chaves fixas; linhas
+  extras continuam livres. Não muda o schema.
 - **Reordenar fotos por botões ↑/↓, não arrastar** (§4.4) — evita puxar uma biblioteca de
   drag-and-drop nova só pra isso (AGENTS.md §9). Muda o `sort_order` do mesmo jeito, refletido no
   site público.
@@ -65,13 +69,13 @@ Rota autenticada sem sessão redireciona para `/login`; após login, volta para 
 |-------|------|-------------|-------|
 | Tipo | Dropdown | sim | default `motorcycle` |
 | Título | Texto | sim | 3 a 120 caracteres |
-| Marca | Texto/Dropdown com sugestões | sim | — |
-| Modelo | Texto | sim | — |
-| Ano | Número | sim | 1950 até ano atual + 1 |
+| Marca | AutoComplete com marcas cadastradas (editável) | sim | lista em `apps/admin/src/data/vehicleOptions.ts` |
+| Modelo | Texto | sim | placeholder de exemplo |
+| Ano | Dropdown (1950 até ano atual + 1) | sim | mais recente primeiro |
 | Km | Número | não | ≥ 0 |
 | Preço | Número (moeda BRL) | sim para publicar | ≥ 0 |
 | Descrição | Textarea | não | até 4000 caracteres |
-| Ficha técnica (`specs`) | Lista chave/valor | não | chaves livres, ex.: cilindrada, cor, câmbio |
+| Ficha técnica (`specs`) | Cilindrada, cor e câmbio guiados + linhas extras | não | chaves `Cilindrada`/`Cor`/`Câmbio` + livres |
 | Destaque | Toggle | não | default falso |
 | Status | Dropdown | sim | default `draft` |
 | Fotos | Upload | sim para publicar | 4 a 6 fotos |
