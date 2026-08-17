@@ -4,6 +4,7 @@ import { Carousel } from 'primereact/carousel'
 import { usePublishedVehicles } from '../hooks/usePublishedVehicles'
 import { VehicleCard } from '../components/VehicleCard'
 import { mockReviews, type MockReview } from '../data/reviews'
+import { storeMedia } from '../data/storeMedia'
 import { whatsappMessageUrl } from '@web-motors/shared/lib'
 
 const trustPoints = [
@@ -57,8 +58,6 @@ const services = [
   },
 ]
 
-const instagramPosts = ['/instagram/post-1.mp4']
-
 const instagramProfileUrl = 'https://www.instagram.com/guaramotorsracing/'
 
 const googleMapsUrl =
@@ -98,8 +97,9 @@ export function Home() {
     <div>
       <section className="hero">
         <div className="hero__inner">
-          <h1>Motos usadas com procedência garantida.</h1>
-          <p>Compra e venda direta, sem intermediários, em Guarapuava — PR.</p>
+          <span className="hero__eyebrow">Guarapuava — PR</span>
+          <h1>Motos novas e seminovas com procedência garantida.</h1>
+          <p>Compra e venda direta, sem intermediários. Documentação em dia e negociação pelo WhatsApp.</p>
           <Link to="/estoque" className="hero__cta">
             <Button label="Ver estoque" icon="pi pi-arrow-right" iconPos="right" />
           </Link>
@@ -120,7 +120,10 @@ export function Home() {
 
       {featured.length > 0 && (
         <div className="related-vehicles">
-          <h2 className="vehicle-grid__title">Motos em destaque</h2>
+          <div className="home-section-header">
+            <span className="section-tag">Estoque</span>
+            <h2 className="section-title">Motos em destaque</h2>
+          </div>
           <div className="vehicle-grid">
             {featured.map((vehicle) => (
               <VehicleCard key={vehicle.id} vehicle={vehicle} />
@@ -128,7 +131,7 @@ export function Home() {
           </div>
           <div className="related-vehicles__more">
             <Link to="/estoque">
-              <Button label="Ver estoque completo" icon="pi pi-arrow-right" iconPos="right" outlined />
+              <Button label="Ver estoque completo" icon="pi pi-arrow-right" iconPos="right" />
             </Link>
           </div>
         </div>
@@ -138,7 +141,8 @@ export function Home() {
         <div className="services__inner">
           <div className="services__header">
             <div>
-              <h2>Serviços de manutenção e reparos especializados</h2>
+              <span className="section-tag">Oficina</span>
+              <h2 className="section-title">Serviços de manutenção e reparos especializados</h2>
               <p>
                 Oferecemos um atendimento técnico especializado para motos de alta cilindrada. Nossa
                 equipe de profissionais qualificados garante a melhor performance para sua moto.
@@ -169,7 +173,10 @@ export function Home() {
       <section className="reviews">
         <div className="reviews__inner">
           <div className="reviews__header">
-            <h2 className="vehicle-grid__title">O que dizem nossos clientes</h2>
+            <div>
+              <span className="section-tag">Avaliações</span>
+              <h2 className="section-title">O que dizem nossos clientes</h2>
+            </div>
             <a href={googleMapsUrl} target="_blank" rel="noreferrer" className="reviews__cta">
               <Button label="Ver no Google" icon="pi pi-google" outlined />
             </a>
@@ -186,11 +193,12 @@ export function Home() {
         </div>
       </section>
 
-      {instagramPosts.length > 0 && (
+      {storeMedia.length > 0 && (
         <section className="instagram">
           <div className="instagram__inner">
             <div className="instagram__content">
-              <h2 className="vehicle-grid__title">Conheça nossa loja</h2>
+              <span className="section-tag">Instagram</span>
+              <h2 className="section-title">Conheça nossa loja</h2>
               <p>
                 Bastidores da loja, motos chegando e serviços em andamento — acompanhe tudo em
                 @guaramotorsracing.
@@ -200,10 +208,14 @@ export function Home() {
               </a>
             </div>
 
-            <div className="instagram__videos">
-              {instagramPosts.map((src) => (
-                <div key={src} className="instagram__item">
-                  <video src={src} autoPlay muted loop playsInline controls />
+            <div className="instagram__media">
+              {storeMedia.map((item) => (
+                <div key={item.src} className={`instagram__item instagram__item--${item.kind}`}>
+                  {item.kind === 'video' ? (
+                    <video src={item.src} autoPlay muted loop playsInline controls />
+                  ) : (
+                    <img src={item.src} alt={item.alt} />
+                  )}
                 </div>
               ))}
             </div>
@@ -215,7 +227,8 @@ export function Home() {
         <div className="location__inner">
           <div className="location__header">
             <div>
-              <h2 className="vehicle-grid__title">Onde estamos</h2>
+              <span className="section-tag">Localização</span>
+              <h2 className="section-title">Onde estamos</h2>
               <p>Guarapuava — PR · Seg–Sáb, 9h às 18h</p>
             </div>
             <a href={googleMapsUrl} target="_blank" rel="noreferrer">

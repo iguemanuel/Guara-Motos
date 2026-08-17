@@ -1,11 +1,8 @@
 import { NavLink } from 'react-router'
-import { Button } from 'primereact/button'
 import { brand } from '@web-motors/shared/theme'
-import { whatsappMessageUrl } from '@web-motors/shared/lib'
+import { formatPhone, whatsappMessageUrl } from '@web-motors/shared/lib'
+import { BrandLogo } from './BrandLogo'
 import { siteNavItems } from './siteNav'
-
-const brandMainName = brand.name.replace(/\s+Racing$/, '')
-const brandBadge = brand.name.slice(brandMainName.length).trim()
 
 export function Footer() {
   const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER
@@ -16,14 +13,40 @@ export function Footer() {
     <footer className="site-footer">
       <div className="site-footer__inner">
         <div className="site-footer__brand">
-          <p className="layout__brand">
-            {brandMainName}
-            {brandBadge && <span className="layout__badge">{brandBadge}</span>}
-          </p>
+          <BrandLogo />
           <p>
-            Motos usadas com procedência verificada, documentação em dia e negociação direta pelo
+            Motos novas e seminovas com procedência verificada, documentação em dia e negociação direta pelo
             WhatsApp em Guarapuava — PR.
           </p>
+          <div className="site-footer__social">
+            <a
+              href={brand.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="site-footer__social-link site-footer__social-link--instagram"
+            >
+              <i className="pi pi-instagram" aria-hidden="true" />
+            </a>
+            <a
+              href={brand.facebookUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="site-footer__social-link site-footer__social-link--facebook"
+            >
+              <i className="pi pi-facebook" aria-hidden="true" />
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="site-footer__social-link site-footer__social-link--whatsapp"
+            >
+              <i className="pi pi-whatsapp" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <nav className="site-footer__nav" aria-label="Rodapé">
@@ -39,10 +62,9 @@ export function Footer() {
           <h2>Contato</h2>
           <p>Guarapuava — PR</p>
           <p>Seg–Sáb, 9h às 18h</p>
-          <a href={whatsappHref} target="_blank" rel="noreferrer">
-            <Button label="WhatsApp" />
+          <a href={`tel:+${whatsappNumber}`} className="site-footer__phone">
+            {formatPhone(whatsappNumber)}
           </a>
-          <p className="site-footer__phone">{whatsappNumber}</p>
         </div>
       </div>
 

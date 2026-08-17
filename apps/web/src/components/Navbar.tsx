@@ -2,12 +2,9 @@ import { useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 import { Button } from 'primereact/button'
 import { Sidebar } from 'primereact/sidebar'
-import { brand } from '@web-motors/shared/theme'
 import { whatsappMessageUrl } from '@web-motors/shared/lib'
+import { BrandLogo } from './BrandLogo'
 import { isNavItemActive, siteNavItems } from './siteNav'
-
-const brandMainName = brand.name.replace(/\s+Racing$/, '')
-const brandBadge = brand.name.slice(brandMainName.length).trim()
 
 function NavItems({
   onNavigate,
@@ -43,16 +40,13 @@ export function Navbar() {
     <>
       <header className="layout__header">
         <div className="layout__header-inner">
-          <NavLink to="/" className="layout__brand">
-            {brandMainName}
-            {brandBadge && <span className="layout__badge">{brandBadge}</span>}
-          </NavLink>
+          <BrandLogo />
 
           <NavItems className="layout__nav layout__nav--desktop" />
 
           <div className="layout__actions">
             <a href={whatsappHref} target="_blank" rel="noreferrer" className="layout__whatsapp">
-              <Button label="WhatsApp" />
+              <Button icon="pi pi-whatsapp" rounded aria-label="Chamar no WhatsApp" />
             </a>
             <Button
               className="layout__menu-toggle"
@@ -74,7 +68,13 @@ export function Navbar() {
         }}
         position="right"
         className="layout__sidebar"
-        header="Menu"
+        header={
+          <BrandLogo
+            onClick={() => {
+              setMenuOpen(false)
+            }}
+          />
+        }
       >
         <NavItems
           className="layout__nav layout__nav--drawer"

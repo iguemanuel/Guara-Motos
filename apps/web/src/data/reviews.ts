@@ -16,7 +16,7 @@ export const mockReviews: MockReview[] = [
   },
   {
     author: 'Diego A.',
-    text: 'Melhor loja de motos usadas de Guarapuava. Negociação direta, sem intermediário, exatamente como prometido.',
+    text: 'Melhor loja de motos novas e seminovas de Guarapuava. Negociação direta, sem intermediário, exatamente como prometido.',
   },
   {
     author: 'Camila R.',

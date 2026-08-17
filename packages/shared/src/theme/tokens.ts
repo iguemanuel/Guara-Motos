@@ -6,6 +6,8 @@
 export const brand = {
   name: 'Guará Motors Racing',
   instagram: '@guaramotorsracing',
+  instagramUrl: 'https://www.instagram.com/guaramotorsracing/',
+  facebookUrl: 'https://www.facebook.com/GUARAMOTOSRACING/',
 } as const;
 
 export const font = {
