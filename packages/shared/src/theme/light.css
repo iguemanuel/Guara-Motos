@@ -1,0 +1,113 @@
+/*
+ * Override de tema para PrimeReact (painel administrativo, apps/admin).
+ * Importar DEPOIS de um tema base "lara-light-*" do PrimeReact — a cascata de
+ * variáveis CSS faz esses valores vencerem os do tema base.
+ * Fonte dos valores: docs/design/tokens.json (extraído de docs/design/screens/).
+ */
+:root {
+  --font-family: 'Archivo', system-ui, sans-serif;
+
+  --primary-color: #ec3013;
+  --primary-color-text: #fff2ef;
+
+  --text-color: #201e1d;
+  --text-color-secondary: color-mix(in srgb, #201e1d 70%, transparent);
+
+  --surface-ground: #f3f2f2;
+  --surface-section: #f3f2f2;
+  --surface-card: #eae9e9;
+  --surface-overlay: #eae9e9;
+  --surface-border: color-mix(in srgb, #201e1d 40%, transparent);
+  --surface-hover: color-mix(in srgb, #201e1d 6%, transparent);
+
+  --surface-a: #eae9e9;
+  --surface-b: #f3f2f2;
+  --surface-c: color-mix(in srgb, #201e1d 40%, transparent);
+  --surface-d: #d7d3d3;
+  --surface-e: #eae9e9;
+  --surface-f: #eae9e9;
+
+  --surface-0: #ffffff;
+  --surface-50: #f8f4f4;
+  --surface-100: #f8f4f4;
+  --surface-200: #eae7e7;
+  --surface-300: #d7d3d3;
+  --surface-400: #bab6b6;
+  --surface-500: #9b9797;
+  --surface-600: #7d7979;
+  --surface-700: #605d5d;
+  --surface-800: #444141;
+  --surface-900: #2d2b2b;
+
+  --content-padding: 16px;
+  --inline-spacing: 8px;
+  --border-radius: 0px;
+
+  --focus-ring: 0 0 0 0.2rem rgba(236, 48, 19, 0.2);
+  --maskbg: rgba(0, 0, 0, 0.4);
+  --highlight-bg: rgba(236, 48, 19, 0.16);
+  --highlight-text-color: #201e1d;
+
+  --elevation-sm: 0 1px 2px color-mix(in srgb, #2d2b2b 14%, transparent);
+  --elevation-md: 0 3px 10px color-mix(in srgb, #2d2b2b 16%, transparent);
+  --elevation-lg: 0 12px 32px color-mix(in srgb, #2d2b2b 22%, transparent);
+
+  color-scheme: light;
+}
+
+/* O Button do PrimeReact, em TODAS as variantes (cheio, outlined, text),
+   grava a cor em hex literal (#6366f1 e tons de índigo pro hover/active),
+   nunca var(--primary-color) — mesma causa raiz do dark.css. Sem essas
+   regras abaixo, todo botão "padrão" (sem severity) sai índigo, não vermelho
+   da marca. Não mexe nas variantes com severity (success/danger/secondary
+   etc.) — usam cores semânticas do próprio PrimeReact de propósito. */
+.p-button:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(.p-button-outlined):not(.p-button-text) {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--primary-color-text);
+}
+
+.p-button:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(.p-button-outlined):not(.p-button-text):not(:disabled):hover {
+  background: color-mix(in srgb, var(--primary-color) 85%, black);
+  border-color: color-mix(in srgb, var(--primary-color) 85%, black);
+  color: var(--primary-color-text);
+}
+
+.p-button:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(.p-button-outlined):not(.p-button-text):not(:disabled):active {
+  background: color-mix(in srgb, var(--primary-color) 70%, black);
+  border-color: color-mix(in srgb, var(--primary-color) 70%, black);
+  color: var(--primary-color-text);
+}
+
+.p-button.p-button-outlined:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast) {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.p-button.p-button-outlined:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(:disabled):hover {
+  background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.p-button.p-button-text:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast) {
+  color: var(--primary-color);
+}
+
+.p-button.p-button-text:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(:disabled):hover {
+  background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+  color: var(--primary-color);
+}
+
+/* Mesma causa raiz: Tag sem severity e ToggleButton "ligado" também saem
+   índigo por padrão. */
+.p-tag:not(.p-tag-success):not(.p-tag-danger):not(.p-tag-secondary):not(.p-tag-info):not(.p-tag-warning):not(.p-tag-contrast) {
+  background: var(--primary-color);
+  color: var(--primary-color-text);
+}
+
+.p-togglebutton.p-highlight .p-button {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--primary-color-text);
+}

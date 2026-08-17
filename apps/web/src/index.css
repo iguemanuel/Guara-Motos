@@ -1,0 +1,1006 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--surface-ground);
+  color: var(--text-color);
+}
+
+a {
+  color: inherit;
+}
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--surface-border);
+  background: color-mix(in srgb, var(--surface-ground) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.layout__header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+.layout__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 20px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.layout__badge {
+  background: var(--primary-color);
+  color: #161413;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+}
+
+.layout__nav {
+  display: flex;
+  align-items: center;
+}
+
+.layout__nav--desktop {
+  flex: 1;
+  justify-content: center;
+  gap: 8px;
+}
+
+.layout__nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  text-decoration: none;
+  color: var(--text-color-secondary);
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid transparent;
+}
+
+.layout__nav-link:hover {
+  color: var(--text-color);
+}
+
+.layout__nav-link--active {
+  color: var(--text-color);
+  font-weight: 800;
+  border-bottom-color: var(--primary-color);
+}
+
+.layout__nav-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.layout__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.layout__whatsapp .p-button,
+.layout__sidebar-whatsapp .p-button {
+  min-height: 44px;
+}
+
+.layout__menu-toggle {
+  display: none;
+}
+
+.layout__sidebar .p-sidebar-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.layout__nav--drawer {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.layout__nav--drawer .layout__nav-link {
+  width: 100%;
+  min-height: 48px;
+  justify-content: flex-start;
+  border-bottom: 0;
+  border-left: 3px solid transparent;
+}
+
+.layout__nav--drawer .layout__nav-link--active {
+  border-left-color: var(--primary-color);
+  background: var(--highlight-bg);
+}
+
+.layout__sidebar-whatsapp {
+  display: block;
+  margin-top: auto;
+}
+
+.layout__sidebar-whatsapp .p-button {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .layout__nav--desktop,
+  .layout__whatsapp .p-button-label {
+    display: none;
+  }
+
+  .layout__menu-toggle {
+    display: inline-flex;
+  }
+
+  .layout__whatsapp .p-button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+.layout__main {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+
+  /* Fundo branco full-bleed no conteúdo principal — cabeçalho e rodapé
+     continuam lendo o tema escuro global (dark.css). Variáveis CSS seguem a
+     cascata do DOM, então tudo dentro de .layout__main (inclusive
+     componentes do PrimeReact que de fato leem var(...)) passa a usar estes
+     valores claros, iguais aos de packages/shared/src/theme/light.css.
+     Nem todo componente do PrimeReact lê essas variáveis — ver os overrides
+     explícitos de .p-inputtext/.p-dropdown mais abaixo. */
+  --surface-ground: #f3f2f2;
+  --surface-section: #f3f2f2;
+  --surface-card: #eae9e9;
+  --surface-overlay: #eae9e9;
+  --surface-border: color-mix(in srgb, #201e1d 40%, transparent);
+  --surface-hover: color-mix(in srgb, #201e1d 6%, transparent);
+  --text-color: #201e1d;
+  --text-color-secondary: color-mix(in srgb, #201e1d 70%, transparent);
+  --highlight-bg: rgba(236, 48, 19, 0.16);
+  --highlight-text-color: #201e1d;
+  --elevation-sm: 0 1px 2px color-mix(in srgb, #2d2b2b 14%, transparent);
+  --elevation-md: 0 3px 10px color-mix(in srgb, #2d2b2b 16%, transparent);
+  --elevation-lg: 0 12px 32px color-mix(in srgb, #2d2b2b 22%, transparent);
+
+  background: var(--surface-ground);
+  color: var(--text-color);
+}
+
+.layout__main-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* O tema lara-dark-indigo grava cor de fundo de campo de formulário como hex
+   literal (ex.: background:#111827), não como var(--surface-*) — sobrescrever
+   a variável não é suficiente aqui, é preciso sobrescrever a regra mesmo. */
+.layout__main .p-inputtext,
+.layout__main .p-dropdown,
+.layout__main input.p-inputnumber-input {
+  background: var(--surface-card);
+  color: var(--text-color);
+  border-color: var(--surface-border);
+}
+
+/* O texto de placeholder do Dropdown ("Qualquer", "Sem limite") e a setinha
+   também têm cor branca fixa no tema — mesmo problema do fundo, corrigido do
+   mesmo jeito. */
+.layout__main .p-dropdown .p-dropdown-label.p-placeholder,
+.layout__main .p-dropdown .p-dropdown-trigger {
+  color: var(--text-color-secondary);
+}
+
+/* O placeholder nativo do <input> (usado pelo InputNumber) também tem regra
+   global no tema (::-webkit-input-placeholder { color: rgba(255,255,255,.6) }),
+   sem nem estar amarrada a uma classe — mesma causa raiz, terceira camada. */
+.layout__main input.p-inputnumber-input::placeholder {
+  color: var(--text-color-secondary);
+  opacity: 1;
+}
+
+/* Tira de miniaturas da Galleria (página do veículo) vem com fundo preto
+   quase opaco fixo no tema — pensado pra visualização em tela cheia, destoa
+   da seção clara. Mesma causa raiz de sempre: cor em hex literal. */
+.layout__main .p-galleria-thumbnail-container {
+  background: var(--surface-card);
+}
+
+.layout__main .p-galleria-thumbnail-prev,
+.layout__main .p-galleria-thumbnail-next {
+  color: var(--text-color-secondary);
+}
+
+.layout__main .p-galleria-thumbnail-prev:hover,
+.layout__main .p-galleria-thumbnail-next:hover {
+  background: var(--surface-hover);
+  color: var(--text-color);
+}
+
+/* O painel do Dropdown é renderizado via portal fora de .layout__main (padrão
+   do PrimeReact é anexar ao <body>), então não dá pra escopar por
+   descendência nem confiar em var(--surface-card) (fora de .layout__main ela
+   resolve pro tema escuro global) — valores literais, iguais aos do bloco
+   .layout__main acima. Seguro aqui porque este app só tem dropdown no
+   contexto claro. */
+.p-dropdown-panel {
+  background: #eae9e9;
+  color: #201e1d;
+}
+
+.p-dropdown-item {
+  color: #201e1d;
+}
+
+.p-dropdown-item:hover {
+  background: color-mix(in srgb, #201e1d 6%, transparent);
+}
+
+.site-footer {
+  border-top: 1px solid var(--surface-border);
+  background: var(--surface-card);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 32px;
+  box-sizing: border-box;
+}
+
+.site-footer h2 {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+.site-footer p,
+.site-footer a {
+  margin: 0 0 8px;
+  color: var(--text-color-secondary);
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+.site-footer__brand p:first-child {
+  margin-bottom: 12px;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.site-footer__nav a:hover {
+  color: var(--text-color);
+}
+
+.site-footer__contact .p-button {
+  margin: 8px 0 4px;
+}
+
+.site-footer__phone {
+  font-size: 13px;
+}
+
+.site-footer__bottom {
+  border-top: 1px solid var(--surface-border);
+}
+
+.site-footer__bottom p {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  box-sizing: border-box;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 24px 24px;
+  }
+}
+
+.hero {
+  /* Full-bleed: escapa do max-width:1200px de .layout__main e preenche a
+     largura inteira da viewport, independente de onde a página faz scroll. */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: -24px;
+  background: var(--primary-color);
+}
+
+.hero__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px;
+  box-sizing: border-box;
+}
+
+.hero h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 44px;
+  line-height: 1.1;
+  max-width: 720px;
+}
+
+.hero p {
+  color: #ffffff;
+  opacity: 0.92;
+  font-size: 17px;
+  max-width: 520px;
+  margin: 14px 0 0;
+}
+
+.hero__cta {
+  display: inline-block;
+  margin-top: 24px;
+  text-decoration: none;
+}
+
+.hero__cta .p-button {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--primary-color);
+}
+
+.hero__cta .p-button:not(:disabled):hover {
+  background: color-mix(in srgb, #ffffff 88%, transparent);
+  border-color: #ffffff;
+  color: var(--primary-color);
+}
+
+/* Full-bleed escuro, mesmo tratamento de .services/.location — texto usa
+   branco literal em vez de var(...) pelo mesmo motivo dos outros: aqui dentro
+   var(--text-color) resolveria pro tema claro escopado em .layout__main. */
+.trust-points {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  background: #161413;
+}
+
+.trust-points__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .trust-points__inner {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.trust-points__item i {
+  font-size: 24px;
+  color: var(--primary-color);
+}
+
+.trust-points__item h3 {
+  margin: 12px 0 4px;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.trust-points__item p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+/* Seção de serviços da home: fundo escuro proposital, quebrando o tema claro
+   de .layout__main (mesma técnica de full-bleed do .hero, mas com cores
+   literais em vez de var(...), já que aqui queremos o oposto do que
+   .layout__main define). --primary-color não é sobrescrita em .layout__main,
+   então o ícone e o CTA continuam vermelhos sem override extra. */
+.services {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  background: #161413;
+  color: #ffffff;
+}
+
+/* Qualquer uma dessas faixas full-bleed pode acabar sendo a última da home
+   (a seção do Instagram só existe se houver vídeo, e a ordem entre ela e
+   .location pode mudar) — quando for a última, estica o fundo pra dentro do
+   padding-bottom de .layout__main-inner, senão sobra uma tira cinza do fundo
+   padrão da página antes do rodapé (mesma lógica do margin-top:-24px do
+   .hero, só que no sentido inverso). */
+.trust-points:last-child,
+.services:last-child,
+.reviews:last-child,
+.location:last-child,
+.instagram:last-child {
+  margin-bottom: -24px;
+}
+
+.services__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px;
+  box-sizing: border-box;
+}
+
+.services__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.services__header h2 {
+  margin: 0 0 12px;
+  font-size: 26px;
+  line-height: 1.25;
+  text-transform: uppercase;
+  max-width: 560px;
+}
+
+.services__header p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 480px;
+}
+
+.services__cta {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px 24px;
+}
+
+@media (min-width: 768px) {
+  .services__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.services__item {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.services__item i {
+  font-size: 26px;
+  color: var(--primary-color);
+}
+
+.services__item h3 {
+  margin: 16px 0 6px;
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.services__item p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+/* Reviews, localização e Instagram: cada um é uma faixa full-bleed própria
+   (mesma técnica de .hero/.services), pra marcar visualmente cada seção como
+   um bloco à parte. */
+.reviews,
+.location,
+.instagram {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.reviews,
+.location {
+  background: #ffffff;
+}
+
+.instagram {
+  background: #161413;
+  color: #ffffff;
+}
+
+.instagram .vehicle-grid__title {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.reviews__inner,
+.location__inner,
+.instagram__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px;
+  box-sizing: border-box;
+}
+
+.reviews__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.reviews__cta {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.instagram__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .instagram__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.instagram__content p {
+  margin: 8px 0 20px;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 420px;
+}
+
+.instagram__content a {
+  text-decoration: none;
+}
+
+/* PrimeReact Carousel: setas e indicadores vêm com cor fixa no tema
+   (rgba(255,255,255,...) e #424b57), pensados pro tema escuro global —
+   mesma causa raiz dos outros componentes, corrigido do mesmo jeito. */
+.reviews .p-carousel-prev,
+.reviews .p-carousel-next {
+  color: var(--text-color-secondary);
+}
+
+.reviews .p-carousel-prev:enabled:hover,
+.reviews .p-carousel-next:enabled:hover {
+  color: var(--text-color);
+  background: var(--surface-hover);
+}
+
+.reviews .p-carousel-indicator button {
+  background: var(--surface-border);
+}
+
+.reviews .p-carousel-indicator.p-highlight button {
+  background: var(--primary-color);
+}
+
+.reviews .p-carousel-item {
+  padding: 4px 8px;
+  display: flex;
+}
+
+.reviews__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  width: 100%;
+  background: var(--surface-ground);
+  box-shadow: var(--elevation-sm);
+  border-top: 3px solid var(--primary-color);
+}
+
+.reviews__stars {
+  color: #f5a623;
+  font-size: 15px;
+  display: flex;
+  gap: 3px;
+}
+
+.reviews__text {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-color);
+  flex: 1;
+}
+
+.reviews__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reviews__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: var(--primary-color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.reviews__author {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.location__inner {
+  padding-bottom: 32px;
+}
+
+.location__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.location__header p {
+  margin: 4px 0 0;
+  color: var(--text-color-secondary);
+}
+
+.location__header a {
+  text-decoration: none;
+}
+
+.location__map {
+  width: 100%;
+  height: 460px;
+  border: 0;
+  display: block;
+  margin-top: 24px;
+  box-shadow: var(--elevation-sm);
+}
+
+@media (max-width: 640px) {
+  .location__map {
+    height: 320px;
+  }
+}
+
+.instagram__videos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.instagram__item {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: var(--surface-ground);
+  box-shadow: var(--elevation-sm);
+}
+
+.instagram__item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vehicle-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+  padding: 0 0 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.vehicle-filters .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vehicle-filters label {
+  font-size: 13px;
+  color: var(--text-color-secondary);
+}
+
+.vehicle-grid__title {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-color-secondary);
+}
+
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .vehicle-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .vehicle-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.vehicle-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface-card);
+  box-shadow: var(--elevation-sm);
+  transition: box-shadow 0.15s ease;
+}
+
+.vehicle-card:hover {
+  box-shadow: var(--elevation-md);
+}
+
+.vehicle-card__image-link {
+  display: block;
+  height: 100%;
+}
+
+.vehicle-card__image {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mini-carrossel de fotos no card do catálogo — Galleria com numVisible=1,
+   redimensionado pra caber no espaço de imagem do card (proporção 4:3). */
+.vehicle-card__gallery {
+  aspect-ratio: 4 / 3;
+}
+
+.vehicle-card__gallery .p-galleria,
+.vehicle-card__gallery .p-galleria-content,
+.vehicle-card__gallery .p-galleria-item-wrapper,
+.vehicle-card__gallery .p-galleria-item-container,
+.vehicle-card__gallery .p-galleria-item {
+  height: 100%;
+}
+
+.vehicle-card__gallery .p-galleria-item-nav {
+  width: 2rem;
+  height: 2rem;
+  margin: 0 4px;
+}
+
+.vehicle-card__gallery .p-galleria-item-nav .p-galleria-item-prev-icon,
+.vehicle-card__gallery .p-galleria-item-nav .p-galleria-item-next-icon {
+  font-size: 1rem;
+}
+
+.vehicle-card__gallery .p-galleria-item-nav .p-galleria-item-prev-icon.p-icon,
+.vehicle-card__gallery .p-galleria-item-nav .p-galleria-item-next-icon.p-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.vehicle-card__gallery .p-galleria-indicators {
+  padding: 8px;
+}
+
+.vehicle-card__gallery .p-galleria-indicators .p-galleria-indicator button {
+  width: 6px;
+  height: 6px;
+}
+
+.vehicle-card__image--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-hover);
+  color: var(--text-color-secondary);
+  font-size: 32px;
+}
+
+.vehicle-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  flex: 1;
+}
+
+.vehicle-card__price {
+  margin: 0;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.vehicle-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vehicle-card__meta {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 12px;
+}
+
+.vehicle-card__cta {
+  margin-top: auto;
+  padding-top: 8px;
+  text-decoration: none;
+  display: block;
+}
+
+.vehicle-card__cta .p-button {
+  width: 100%;
+  justify-content: center;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 64px 16px;
+  color: var(--text-color-secondary);
+}
+
+.empty-state__icon {
+  font-size: 40px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.vehicle-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding: 24px 0 96px;
+}
+
+@media (min-width: 1024px) {
+  .vehicle-detail {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.vehicle-detail__price {
+  font-weight: 800;
+  font-size: 32px;
+  color: var(--primary-color);
+  margin: 8px 0;
+}
+
+.vehicle-detail__tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+.spec-table td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.spec-table td:first-child {
+  color: var(--text-color-secondary);
+  width: 40%;
+}
+
+.cta-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .cta-whatsapp--sticky {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    background: var(--surface-card);
+    border-top: 1px solid var(--surface-border);
+    z-index: 10;
+  }
+
+  .cta-whatsapp--sticky .p-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.related-vehicles {
+  margin-top: 48px;
+  margin-bottom: 48px;
+  padding-top: 32px;
+  padding-bottom: 48px;
+  border-top: 1px solid var(--surface-border);
+}
+
+.related-vehicles__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.not-found,
+.contact-page {
+  text-align: center;
+  padding: 64px 16px;
+}

@@ -1,0 +1,248 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--surface-ground);
+  color: var(--text-color);
+}
+
+a {
+  color: inherit;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--surface-ground);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--surface-card);
+  border-top: 4px solid var(--primary-color);
+  box-shadow: 0 12px 32px color-mix(in srgb, #2d2b2b 18%, transparent);
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+.login-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.login-card__badge {
+  background: var(--primary-color);
+  color: #161413;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+}
+
+.login-card__subtitle {
+  margin: 4px 0 24px;
+  color: var(--text-color-secondary);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.login-form label {
+  font-size: 13px;
+  color: var(--text-color-secondary);
+}
+
+.login-form .p-inputtext,
+.login-form .p-password,
+.login-form .p-password-input {
+  width: 100%;
+}
+
+.login-form .p-button {
+  justify-content: center;
+}
+
+.login-form__error {
+  margin: 0;
+}
+
+.admin-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-layout__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.admin-layout__brand {
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.admin-layout__main {
+  flex: 1;
+  padding: 24px;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-thumb--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-hover);
+  color: var(--text-color-secondary);
+}
+
+.admin-row-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.admin-table-wrap {
+  display: block;
+}
+
+.admin-cards {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .admin-table-wrap {
+    display: none;
+  }
+
+  .admin-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .admin-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--surface-border);
+  }
+
+  .admin-card__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.vehicle-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.vehicle-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vehicle-form__photos-hint {
+  color: var(--text-color-secondary);
+}
+
+.spec-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.vehicle-photos {
+  margin-top: 16px;
+}
+
+.vehicle-photos__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.vehicle-photos__item {
+  position: relative;
+  border: 1px solid var(--surface-border);
+}
+
+.vehicle-photos__item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.vehicle-photos__cover-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: var(--primary-color);
+  color: var(--primary-color-text);
+  font-size: 11px;
+  padding: 2px 6px;
+}
+
+.vehicle-photos__actions {
+  display: flex;
+  justify-content: space-between;
+}

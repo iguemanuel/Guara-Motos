@@ -1,0 +1,124 @@
+/*
+ * Override de tema para PrimeReact (site público, apps/web).
+ * Importar DEPOIS de um tema base "lara-dark-*" do PrimeReact — a cascata de
+ * variáveis CSS faz esses valores vencerem os do tema base.
+ * Fonte dos valores: docs/design/tokens.json (extraído de docs/design/screens/).
+ *
+ * Convenção do PrimeReact: no tema escuro, a escala --surface-0..900 é
+ * invertida (0 = mais escuro, 900 = mais claro) — por isso a rampa neutra
+ * abaixo aparece de trás pra frente em relação ao light.css.
+ */
+:root {
+  --font-family: 'Archivo', system-ui, sans-serif;
+
+  --primary-color: #ec3013;
+  --primary-color-text: #fff2ef;
+
+  --text-color: #f3f2f2;
+  --text-color-secondary: color-mix(in srgb, #f3f2f2 70%, transparent);
+
+  --surface-ground: #161413;
+  --surface-section: #161413;
+  --surface-card: #201e1d;
+  --surface-overlay: #201e1d;
+  --surface-border: color-mix(in srgb, #f3f2f2 35%, transparent);
+  --surface-hover: color-mix(in srgb, #f3f2f2 8%, transparent);
+
+  --surface-a: #201e1d;
+  --surface-b: #161413;
+  --surface-c: color-mix(in srgb, #f3f2f2 35%, transparent);
+  --surface-d: #605d5d;
+  --surface-e: #201e1d;
+  --surface-f: #201e1d;
+
+  --surface-0: #2d2b2b;
+  --surface-50: #444141;
+  --surface-100: #444141;
+  --surface-200: #605d5d;
+  --surface-300: #7d7979;
+  --surface-400: #9b9797;
+  --surface-500: #bab6b6;
+  --surface-600: #d7d3d3;
+  --surface-700: #eae7e7;
+  --surface-800: #f8f4f4;
+  --surface-900: #ffffff;
+
+  --content-padding: 16px;
+  --inline-spacing: 8px;
+  --border-radius: 0px;
+
+  --focus-ring: 0 0 0 0.2rem rgba(236, 48, 19, 0.2);
+  --maskbg: rgba(0, 0, 0, 0.4);
+  --highlight-bg: rgba(236, 48, 19, 0.16);
+  --highlight-text-color: #f3f2f2;
+
+  --elevation-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --elevation-md: 0 3px 10px rgba(0, 0, 0, 0.5);
+  --elevation-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
+
+/* O Button do PrimeReact, em TODAS as variantes (cheio, outlined, text),
+   grava a cor em hex literal (#818cf8 e tons de índigo pro hover/active),
+   nunca var(--primary-color) — confirmado com grep, a variável não é lida
+   nenhuma vez em todo o theme.css. Sem essas regras abaixo, todo botão
+   "padrão" (sem severity) sai índigo, não vermelho da marca. Não mexe nas
+   variantes com severity (success/danger/secondary etc.) — usam cores
+   semânticas do próprio PrimeReact de propósito. */
+.p-button:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(.p-button-outlined):not(.p-button-text) {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--primary-color-text);
+}
+
+.p-button:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(.p-button-outlined):not(.p-button-text):not(:disabled):hover {
+  background: color-mix(in srgb, var(--primary-color) 85%, black);
+  border-color: color-mix(in srgb, var(--primary-color) 85%, black);
+  color: var(--primary-color-text);
+}
+
+.p-button:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(.p-button-outlined):not(.p-button-text):not(:disabled):active {
+  background: color-mix(in srgb, var(--primary-color) 70%, black);
+  border-color: color-mix(in srgb, var(--primary-color) 70%, black);
+  color: var(--primary-color-text);
+}
+
+.p-button.p-button-outlined:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast) {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.p-button.p-button-outlined:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(:disabled):hover {
+  background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.p-button.p-button-text:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast) {
+  color: var(--primary-color);
+}
+
+.p-button.p-button-text:not(.p-button-success):not(.p-button-danger):not(.p-button-secondary):not(.p-button-info):not(.p-button-warning):not(.p-button-help):not(.p-button-contrast):not(:disabled):hover {
+  background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+  color: var(--primary-color);
+}
+
+/* Indicador ativo da Galleria (bolinha do carrossel de fotos) também vem
+   com tom indigo do tema — troca pra cor de marca. */
+.p-galleria .p-galleria-indicators .p-galleria-indicator.p-highlight button {
+  background: var(--primary-color);
+}
+
+/* Mesma causa raiz: Tag sem severity e ToggleButton "ligado" também saem
+   índigo por padrão. */
+.p-tag:not(.p-tag-success):not(.p-tag-danger):not(.p-tag-secondary):not(.p-tag-info):not(.p-tag-warning):not(.p-tag-contrast) {
+  background: var(--primary-color);
+  color: var(--primary-color-text);
+}
+
+.p-togglebutton.p-highlight .p-button {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--primary-color-text);
+}
